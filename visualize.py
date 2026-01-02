@@ -14,6 +14,15 @@ import torch.nn.functional as F
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
+plt.rcParams["font.family"] = [
+    "IPAexGothic",
+    "Noto Sans CJK JP",
+    "Yu Gothic",
+    "Hiragino Sans",
+    "MS Gothic",
+    "DejaVu Sans",
+]
+
 import diffusion
 import gpt
 

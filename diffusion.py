@@ -34,12 +34,13 @@ with open("data.txt", "r", encoding="utf-8") as f:
 
 # All the unique characters that occur in this text
 chars = sorted(list(set(text)))
-chars = ["_"] + chars  # [NEW]: Add underscore (doesn't appear in text)
+mask_token = "\uE000"  # currency sign; should not appear in text
+chars = [mask_token] + chars  # [NEW]: Add mask token (doesn't appear in text)
 vocab_size = len(chars)
 # Create a mapping from characters to integers
 stoi = {ch: i for i, ch in enumerate(chars)}
 itos = {i: ch for i, ch in enumerate(chars)}
-mask_token_id = stoi["_"]  # [NEW]: Set mask token to underscore
+mask_token_id = stoi[mask_token]  # [NEW]: Set mask token id
 
 
 # encoder: take a string, output a list of integers
